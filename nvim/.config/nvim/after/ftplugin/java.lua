@@ -14,7 +14,7 @@ local root_dir = vim.fs.root(bufname, {
   "pom.xml", -- Maven
   "build.gradle", -- Gradle
   "build.gradle.kts", -- Gradle
-})
+}) or vim.fs.dirname(bufname)
 
 local project_name = vim.fs.basename(root_dir)
 local workspace_dir = vim.fn.stdpath("data") .. "/jdtls-workspace/" .. project_name

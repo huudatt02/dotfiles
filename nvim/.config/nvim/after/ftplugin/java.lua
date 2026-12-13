@@ -130,7 +130,12 @@ local config = {
 }
 require("jdtls").start_or_attach(config)
 
-local map = vim.keymap.set
+local function map(mode, lhs, rhs, desc)
+  vim.keymap.set(mode, lhs, rhs, {
+    buffer = true,
+    desc = desc,
+  })
+end
 -- stylua: ignore start
 map("n", "<leader>co", jdtls.organize_imports, { desc = "Organize Imports" })
 map("n", "<leader>crv", jdtls.extract_variable, { desc = "Extract Variable" })

@@ -3,6 +3,11 @@ vim.opt_local.tabstop = 4
 vim.opt_local.shiftwidth = 4
 vim.opt_local.softtabstop = 4
 
+local ok_jdtls, jdtls = pcall(require, "jdtls")
+if not ok_jdtls then
+  return
+end
+
 local bufname = vim.api.nvim_buf_get_name(0)
 local root_dir = vim.fs.root(bufname, {
   "mvnw", -- Maven
@@ -42,11 +47,6 @@ for _, java_test_jar in ipairs(java_test_bundles) do
   end
 end
 vim.list_extend(bundles, require("spring_boot").java_extensions())
-
-local status, jdtls = pcall(require, "jdtls")
-if not status then
-  return
-end
 
 local extendedClientCapabilities = jdtls.extendedClientCapabilities
 extendedClientCapabilities.resolveAdditionalTextEditsSupport = true
@@ -131,19 +131,15 @@ local config = {
 require("jdtls").start_or_attach(config)
 
 local function map(mode, lhs, rhs, desc)
-  vim.keymap.set(mode, lhs, rhs, {
-    buffer = true,
-    desc = desc,
-  })
+  vim.keymap.set(mode, lhs, rhs, { buffer = true, desc = desc })
 end
 -- stylua: ignore start
-map("n", "<leader>co", jdtls.organize_imports, { desc = "Organize Imports" })
-map("n", "<leader>crv", jdtls.extract_variable, { desc = "Extract Variable" })
-map("v", "<leader>crv", function() jdtls.extract_variable(true) end, { desc = "Extract Variable" })
-map("n", "<leader>crc", jdtls.extract_constant, { desc = "Extract Constant" })
-map("v", "<leader>crc", function() jdtls.extract_constant(true) end, { desc = "Extract Constant" })
-map("v", "<leader>crm", function() jdtls.extract_method(true) end, { desc = "Extract Method" })
-
-map("n", "<leader>df", jdtls.test_class, { desc = "Test Class" })
-map("n", "<leader>dn", jdtls.test_nearest_method, { desc = "Test Nearest Method" })
+map("n", "<leader>co", jdtls.organize_imports, "Organize Imports")
+map("n", "<leader>crv", jdtls.extract_variable, "Extract Variable")
+map("v", "<leader>crv", function() jdtls.extract_variable(true) end, "Extract Variable")
+map("n", "<leader>crc", jdtls.extract_constant, "Extract Constant")
+map("v", "<leader>crc", function() jdtls.extract_constant(true) end, "Extract Constant")
+map("v", "<leader>crm", function() jdtls.extract_method(true) end, "Extract Method")
+map("n", "<leader>df", jdtls.test_class, "Test Class")
+map("n", "<leader>dn", jdtls.test_nearest_method, "Test Nearest Method")
 -- stylua: ignore end

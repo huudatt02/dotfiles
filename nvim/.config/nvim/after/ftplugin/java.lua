@@ -66,7 +66,7 @@ local config = {
     "-Declipse.product=org.eclipse.jdt.ls.core.product",
     "-Dlog.level=ALL",
     "-Xms1G",
-    "-Xmx2G",
+    "-Xmx4G",
     "--add-modules=ALL-SYSTEM",
     "--add-opens",
     "java.base/java.util=ALL-UNNAMED",

@@ -51,7 +51,7 @@ end
 local extendedClientCapabilities = jdtls.extendedClientCapabilities
 extendedClientCapabilities.resolveAdditionalTextEditsSupport = true
 
-local os_config_path = vim.fn.stdpath("data") .. "/mason/packages/jdtls/" .. "config_mac_arm"
+local os_config_path = vim.fn.stdpath("data") .. "/mason/packages/jdtls/" .. "config_mac"
 
 local config = {
   name = "jdtls",

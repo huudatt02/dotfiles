@@ -1,10 +1,11 @@
-local opencode_cmd = "opencode --port"
+local opencode_cmd = "opencode"
 local snacks_terminal_opts = {
   win = {
     position = "right",
     enter = false,
   },
 }
+
 return {
   "nickjvandyke/opencode.nvim",
   dependencies = {
@@ -20,14 +21,11 @@ return {
     }
 
     vim.api.nvim_create_autocmd("User", {
-      pattern = { "OpencodeEvent:tui.command.execute" },
-      callback = function(args)
-        local event = args.data.event
-        if event.properties.command == "prompt.submit" then
-          local win = require("snacks.terminal").get(opencode_cmd, { create = false })
-          if win then
-            win:show()
-          end
+      pattern = { "OpencodeEvent:session.execution.started" },
+      callback = function()
+        local win = require("snacks.terminal").get(opencode_cmd, { create = false })
+        if win then
+          win:show()
         end
       end,
     })

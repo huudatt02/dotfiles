@@ -1,9 +1,6 @@
 return {
   "nvim-lualine/lualine.nvim",
   event = "VeryLazy",
-  dependencies = {
-    "AndreM222/copilot-lualine",
-  },
   opts = function()
     local mode = {
       "mode",
@@ -71,7 +68,7 @@ return {
             padding = 0,
           },
         },
-        lualine_x = { "copilot", "encoding" },
+        lualine_x = { "encoding" },
         lualine_y = { "progress" },
         lualine_z = { "location" },
       },

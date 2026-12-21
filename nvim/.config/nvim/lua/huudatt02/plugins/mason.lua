@@ -25,7 +25,7 @@ return {
         "jsonls",
         "yamlls",
         "buf_ls",
-        "html",
+        "superhtml",
         "cssls",
         "tsc",
         "biome",

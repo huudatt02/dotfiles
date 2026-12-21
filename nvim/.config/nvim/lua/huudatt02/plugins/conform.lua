@@ -14,6 +14,16 @@ return {
       go = { "goimports", "gofumpt" },
       -- java = { "google-java-format" },
       kotlin = { "ktlint" },
+      javascript = { "oxfmt" },
+      javascriptreact = { "oxfmt" },
+      typescript = { "oxfmt" },
+      typescriptreact = { "oxfmt" },
+      css = { "oxfmt" },
+      scss = { "oxfmt" },
+      yaml = { "oxfmt" },
+      json = { "oxfmt" },
+      jsonc = { "oxfmt" },
+      markdown = { "oxfmt" },
     },
     -- formatters = {
     --   ["google-java-format"] = {

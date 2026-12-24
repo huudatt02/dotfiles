@@ -5,12 +5,17 @@ return {
     "nvim-lua/plenary.nvim",
     "antoinemadec/FixCursorHold.nvim",
     "fredrikaverpil/neotest-golang",
+    "nvim-neotest/neotest-python",
     "arthur944/neotest-bun",
   },
   opts = {
     adapters = {
       ["neotest-golang"] = {
         runner = "gotestsum",
+      },
+      ["neotest-python"] = {
+        runner = "pytest",
+        python = ".venv/bin/python",
       },
       ["rustaceanvim.neotest"] = {},
       ["neotest-bun"] = {},

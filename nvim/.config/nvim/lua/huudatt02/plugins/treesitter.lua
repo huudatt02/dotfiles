@@ -19,6 +19,7 @@ return {
         "gowork",
         "gosum",
         "rust",
+        "python",
         "sql",
         "xml",
         "yaml",

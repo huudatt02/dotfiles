@@ -62,6 +62,7 @@ return {
         "vscode-spring-boot-tools",
         -- "google-java-format",
         "ktlint",
+        "debugpy",
         "oxfmt",
       },
     },

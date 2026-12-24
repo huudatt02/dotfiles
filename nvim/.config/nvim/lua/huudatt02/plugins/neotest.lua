@@ -8,19 +8,24 @@ return {
     "nvim-neotest/neotest-python",
     "arthur944/neotest-bun",
   },
-  opts = {
-    adapters = {
-      ["neotest-golang"] = {
-        runner = "gotestsum",
+  opts = function()
+    return {
+      adapters = {
+        require("neotest-golang")({
+          runner = "gotestsum",
+        }),
+
+        require("neotest-python")({
+          runner = "pytest",
+          python = ".venv/bin/python",
+        }),
+
+        require("rustaceanvim.neotest"),
+
+        require("neotest-bun"),
       },
-      ["neotest-python"] = {
-        runner = "pytest",
-        python = ".venv/bin/python",
-      },
-      ["rustaceanvim.neotest"] = {},
-      ["neotest-bun"] = {},
-    },
-  },
+    }
+  end,
   -- stylua: ignore
   keys = {
     { "<leader>ta", function() require("neotest").run.attach() end, desc = "Attach to Test" },

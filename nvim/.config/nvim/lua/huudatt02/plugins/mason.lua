@@ -21,6 +21,8 @@ return {
         "lua_ls",
         "jdtls",
         "gopls",
+        "ruff",
+        "basedpyright",
         "rust_analyzer",
         "jsonls",
         "yamlls",

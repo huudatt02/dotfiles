@@ -38,7 +38,7 @@ brew "mise"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Create, run, and share large language models (LLMs)
-brew "ollama", restart_service: :changed
+brew "ollama"
 # Fast, disk space efficient package manager
 brew "pnpm"
 # PDF rendering library (based on the xpdf-3.0 code base)
@@ -73,6 +73,8 @@ brew "anomalyco/tap/opencode-v2", trusted: true
 brew "oven-sh/bun/bun", trusted: true
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace", trusted: true
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
 # Terminal-based AI coding assistant
 cask "claude-code"
 # Free app that makes your Internet safer

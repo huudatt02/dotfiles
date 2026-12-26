@@ -10,17 +10,17 @@ return {
       "<leader>yy",
       mode = { "n", "v" },
       "<cmd>Yazi<cr>",
-      desc = "Open yazi at the current file",
+      desc = "Open Yazi",
     },
     {
       "<leader>yc",
       "<cmd>Yazi cwd<cr>",
-      desc = "Open the file manager in nvim's working directory",
+      desc = "Yazi (cwd)",
     },
     {
       "<leader>yr",
       "<cmd>Yazi toggle<cr>",
-      desc = "Resume the last yazi session",
+      desc = "Resume Yazi",
     },
   },
   opts = {

@@ -61,6 +61,8 @@ brew "tpm"
 brew "tree-sitter-cli"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
+# Watch files and take action when they change
+brew "watchman"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
 # Flexible and fast Zsh plugin manager
@@ -73,6 +75,8 @@ brew "anomalyco/tap/opencode-v2", trusted: true
 brew "oven-sh/bun/bun", trusted: true
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace", trusted: true
+# Tools for building Android applications
+cask "android-studio"
 # Terminal interface for Antigravity agents
 cask "antigravity-cli"
 # Terminal-based AI coding assistant

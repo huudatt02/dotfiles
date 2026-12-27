@@ -77,10 +77,19 @@ return {
 
       dap.configurations.javascript = {
         {
+          name = "Launch file",
           type = "pwa-node",
           request = "launch",
-          name = "Launch file",
           program = "${file}",
+          cwd = "${workspaceFolder}",
+        },
+        {
+          name = "Attach to process",
+          type = "pwa-node",
+          request = "attach",
+          port = 9229,
+          restart = true,
+          sourceMaps = true,
           cwd = "${workspaceFolder}",
         },
       }

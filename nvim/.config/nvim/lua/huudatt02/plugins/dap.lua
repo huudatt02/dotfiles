@@ -63,6 +63,27 @@ return {
     config = function()
       local dap = require("dap")
       local dapui = require("dapui")
+      local mason_path = vim.fn.stdpath("data") .. "/mason"
+
+      dap.adapters["pwa-node"] = {
+        type = "server",
+        host = "localhost",
+        port = "${port}",
+        executable = {
+          command = "node",
+          args = { mason_path .. "/packages/js-debug-adapter/js-debug/src/dapDebugServer.js", "${port}" },
+        },
+      }
+
+      dap.configurations.javascript = {
+        {
+          type = "pwa-node",
+          request = "launch",
+          name = "Launch file",
+          program = "${file}",
+          cwd = "${workspaceFolder}",
+        },
+      }
 
       dapui.setup()
 

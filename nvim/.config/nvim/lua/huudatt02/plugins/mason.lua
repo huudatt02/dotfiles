@@ -58,6 +58,7 @@ return {
         -- "google-java-format",
         "java-debug-adapter",
         "java-test",
+        "js-debug-adapter",
         "ktlint",
         "oxfmt",
         "shellcheck",

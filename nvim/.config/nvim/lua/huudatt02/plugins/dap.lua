@@ -77,24 +77,27 @@ return {
         },
       }
 
-      dap.configurations.javascript = {
-        {
-          name = "Launch file",
-          type = "pwa-node",
-          request = "launch",
-          program = "${file}",
-          cwd = "${workspaceFolder}",
-        },
-        {
-          name = "Attach to process",
-          type = "pwa-node",
-          request = "attach",
-          port = 9229,
-          restart = true,
-          sourceMaps = true,
-          cwd = "${workspaceFolder}",
-        },
-      }
+      for _, filetype in ipairs({ "javascript", "typescript" }) do
+        dap.configurations[filetype] = {
+          {
+            name = "Launch file",
+            type = "pwa-node",
+            request = "launch",
+            program = "${file}",
+            cwd = "${workspaceFolder}",
+            sourceMaps = true,
+          },
+          {
+            name = "Attach to process",
+            type = "pwa-node",
+            request = "attach",
+            port = 9229,
+            restart = true,
+            sourceMaps = true,
+            cwd = "${workspaceFolder}",
+          },
+        }
+      end
 
       dapui.setup()
 

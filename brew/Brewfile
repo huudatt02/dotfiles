@@ -19,6 +19,8 @@ brew "ffmpeg"
 brew "fzf"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
+# Database migrations CLI tool
+brew "golang-migrate"
 # Open-source build automation tool based on the Groovy and Kotlin DSL
 brew "gradle"
 # Tools and libraries to manipulate images in select formats
@@ -49,6 +51,8 @@ brew "resvg"
 brew "ripgrep"
 # 7-Zip is a file archiver with a high compression ratio
 brew "sevenzip"
+# Generate type safe Go from SQL
+brew "sqlc"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)

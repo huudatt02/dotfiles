@@ -64,6 +64,20 @@ return {
       local dap = require("dap")
       local dapui = require("dapui")
 
+      local function enter_launch_url()
+        local co = coroutine.running()
+
+        return coroutine.create(function()
+          vim.ui.input({ prompt = "Enter URL: ", default = "http://localhost:" }, function(url)
+            if url == nil or url == "" then
+              return
+            end
+
+            coroutine.resume(co, url)
+          end)
+        end)
+      end
+
       for _, adapter in ipairs({ "pwa-node", "pwa-chrome", "pwa-msedge" }) do
         dap.adapters[adapter] = {
           type = "server",
@@ -82,21 +96,37 @@ return {
       for _, filetype in ipairs({ "javascript", "typescript" }) do
         dap.configurations[filetype] = {
           {
-            name = "Launch file",
             type = "pwa-node",
             request = "launch",
+            name = "Launch file",
             program = "${file}",
             cwd = "${workspaceFolder}",
             sourceMaps = true,
           },
           {
-            name = "Attach to process",
             type = "pwa-node",
             request = "attach",
+            name = "Attach to process",
             port = 9229,
             restart = true,
             sourceMaps = true,
             cwd = "${workspaceFolder}",
+          },
+          {
+            type = "pwa-chrome",
+            request = "launch",
+            name = "Launch Chrome",
+            url = enter_launch_url,
+            webRoot = "${workspaceFolder}",
+            sourceMaps = true,
+          },
+          {
+            type = "pwa-msedge",
+            request = "launch",
+            name = "Launch Edge",
+            url = enter_launch_url,
+            webRoot = "${workspaceFolder}",
+            sourceMaps = true,
           },
         }
       end

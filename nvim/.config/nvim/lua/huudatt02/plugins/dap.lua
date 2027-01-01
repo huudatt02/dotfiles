@@ -78,7 +78,7 @@ return {
         end)
       end
 
-      for _, adapter in ipairs({ "pwa-node", "pwa-chrome", "pwa-msedge" }) do
+      for _, adapter in ipairs({ "pwa-node", "pwa-chrome" }) do
         dap.adapters[adapter] = {
           type = "server",
           host = "localhost",
@@ -93,7 +93,7 @@ return {
         }
       end
 
-      for _, filetype in ipairs({ "javascript", "typescript" }) do
+      for _, filetype in ipairs({ "javascript", "typescript", "typescriptreact", "javascriptreact" }) do
         dap.configurations[filetype] = {
           {
             type = "pwa-node",
@@ -115,14 +115,6 @@ return {
             type = "pwa-chrome",
             request = "launch",
             name = "Launch Chrome",
-            url = enter_launch_url,
-            webRoot = "${workspaceFolder}",
-            sourceMaps = true,
-          },
-          {
-            type = "pwa-msedge",
-            request = "launch",
-            name = "Launch Edge",
             url = enter_launch_url,
             webRoot = "${workspaceFolder}",
             sourceMaps = true,

@@ -107,7 +107,7 @@ return {
             type = "pwa-node",
             request = "attach",
             name = "Attach to process",
-            port = 9229,
+            processId = require("dap.utils").pick_process,
             restart = true,
             sourceMaps = true,
             cwd = "${workspaceFolder}",

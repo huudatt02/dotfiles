@@ -5,23 +5,11 @@ return {
   dependencies = {
     { "nvim-lua/plenary.nvim", lazy = true },
   },
+  -- stylua: ignore
   keys = {
-    {
-      "<leader>yy",
-      mode = { "n", "v" },
-      "<cmd>Yazi<cr>",
-      desc = "Open Yazi",
-    },
-    {
-      "<leader>yc",
-      "<cmd>Yazi cwd<cr>",
-      desc = "Yazi (cwd)",
-    },
-    {
-      "<leader>yr",
-      "<cmd>Yazi toggle<cr>",
-      desc = "Resume Yazi",
-    },
+    { "<leader>yy", "<cmd>Yazi<cr>", desc = "Open Yazi", mode = { "n", "v" } },
+    { "<leader>yc", "<cmd>Yazi cwd<cr>", desc = "Yazi (cwd)" },
+    { "<leader>yr", "<cmd>Yazi toggle<cr>", desc = "Resume Yazi" },
   },
   opts = {
     open_for_directories = false,

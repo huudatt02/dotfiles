@@ -1,37 +1,111 @@
 return {
-  {
-    "mfussenegger/nvim-dap",
-    dependencies = {
-      "rcarriga/nvim-dap-ui",
-      {
-        "theHamsta/nvim-dap-virtual-text",
-        opts = {},
-      },
-      "leoluz/nvim-dap-go",
-      "mfussenegger/nvim-dap-python",
+  "mfussenegger/nvim-dap",
+  dependencies = {
+    "rcarriga/nvim-dap-ui",
+    "nvim-neotest/nvim-nio",
+    {
+      "theHamsta/nvim-dap-virtual-text",
+      opts = {},
     },
-    config = function()
-      require("dap-go").setup()
-      require("dap-python").setup("debugpy-adapter")
+    "leoluz/nvim-dap-go",
+    "mfussenegger/nvim-dap-python",
+  },
+  config = function()
+    local dap = require("dap")
+    local dapui = require("dapui")
 
-      vim.api.nvim_set_hl(0, "DapStoppedLine", { default = true, link = "Visual" })
+    require("dap-go").setup()
+    require("dap-python").setup("debugpy-adapter")
 
-      local signs = {
-        DapStopped = { "󰁕 ", "DiagnosticWarn", "DapStoppedLine" },
-        DapBreakpoint = { " ", "DiagnosticError" },
-        DapBreakpointCondition = { " ", "DiagnosticInfo" },
-        DapBreakpointRejected = { " ", "DiagnosticError" },
-        DapLogPoint = { ".>", "DiagnosticInfo" },
+    for _, adapter in ipairs({ "pwa-node", "pwa-chrome" }) do
+      dap.adapters[adapter] = {
+        type = "server",
+        host = "localhost",
+        port = "${port}",
+        executable = {
+          command = "node",
+          args = {
+            vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js",
+            "${port}",
+          },
+        },
       }
+    end
 
-      for name, sign in pairs(signs) do
-        vim.fn.sign_define(name, {
-          text = sign[1],
-          texthl = sign[2],
-          linehl = sign[3],
-        })
-      end
-    end,
+    for _, filetype in ipairs({ "javascript", "typescript", "typescriptreact", "javascriptreact" }) do
+      dap.configurations[filetype] = {
+        {
+          type = "pwa-node",
+          request = "launch",
+          name = "Launch file",
+          program = "${file}",
+          cwd = "${workspaceFolder}",
+          sourceMaps = true,
+        },
+        {
+          type = "pwa-node",
+          request = "attach",
+          name = "Attach to process",
+          processId = require("dap.utils").pick_process,
+          cwd = "${workspaceFolder}",
+          sourceMaps = true,
+        },
+        {
+          type = "pwa-chrome",
+          request = "launch",
+          name = "Launch Chrome",
+          url = function()
+            local co = coroutine.running()
+
+            return coroutine.create(function()
+              vim.ui.input({
+                prompt = "Enter URL: ",
+                default = "http://localhost:",
+              }, function(url)
+                if url == nil or url == "" then
+                  return
+                end
+
+                coroutine.resume(co, url)
+              end)
+            end)
+          end,
+          webRoot = "${workspaceFolder}",
+          sourceMaps = true,
+        },
+      }
+    end
+
+    dapui.setup()
+
+    dap.listeners.after.event_initialized["dapui_config"] = function()
+      dapui.open({})
+    end
+    dap.listeners.before.event_terminated["dapui_config"] = function()
+      dapui.close({})
+    end
+    dap.listeners.before.event_exited["dapui_config"] = function()
+      dapui.close({})
+    end
+
+    vim.api.nvim_set_hl(0, "DapStoppedLine", { default = true, link = "Visual" })
+
+    local signs = {
+      DapStopped = { "󰁕 ", "DiagnosticWarn", "DapStoppedLine" },
+      DapBreakpoint = { " ", "DiagnosticError" },
+      DapBreakpointCondition = { " ", "DiagnosticInfo" },
+      DapBreakpointRejected = { " ", "DiagnosticError" },
+      DapLogPoint = { ".>", "DiagnosticInfo" },
+    }
+
+    for name, sign in pairs(signs) do
+      vim.fn.sign_define(name, {
+        text = sign[1],
+        texthl = sign[2],
+        linehl = sign[3],
+      })
+    end
+  end,
     -- stylua: ignore
     keys = {
       { "<leader>dB", function() require("dap").set_breakpoint(vim.fn.input('Breakpoint condition: ')) end, desc = "Breakpoint Condition" },
@@ -52,93 +126,8 @@ return {
 
       { "<leader>dPt", function() require('dap-python').test_method() end, desc = "Debug Method", ft = "python" },
       { "<leader>dPc", function() require('dap-python').test_class() end, desc = "Debug Class", ft = "python" },
-    },
-  },
-  {
-    "rcarriga/nvim-dap-ui",
-    dependencies = {
-      "mfussenegger/nvim-dap",
-      "nvim-neotest/nvim-nio",
-    },
-    config = function()
-      local dap = require("dap")
-      local dapui = require("dapui")
 
-      for _, adapter in ipairs({ "pwa-node", "pwa-chrome" }) do
-        dap.adapters[adapter] = {
-          type = "server",
-          host = "localhost",
-          port = "${port}",
-          executable = {
-            command = "node",
-            args = {
-              vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js",
-              "${port}",
-            },
-          },
-        }
-      end
-
-      for _, filetype in ipairs({ "javascript", "typescript", "typescriptreact", "javascriptreact" }) do
-        dap.configurations[filetype] = {
-          {
-            type = "pwa-node",
-            request = "launch",
-            name = "Launch file",
-            program = "${file}",
-            cwd = "${workspaceFolder}",
-            sourceMaps = true,
-          },
-          {
-            type = "pwa-node",
-            request = "attach",
-            name = "Attach to process",
-            processId = require("dap.utils").pick_process,
-            cwd = "${workspaceFolder}",
-            sourceMaps = true,
-          },
-          {
-            type = "pwa-chrome",
-            request = "launch",
-            name = "Launch Chrome",
-            url = function()
-              local co = coroutine.running()
-
-              return coroutine.create(function()
-                vim.ui.input({
-                  prompt = "Enter URL: ",
-                  default = "http://localhost:",
-                }, function(url)
-                  if url == nil or url == "" then
-                    return
-                  end
-
-                  coroutine.resume(co, url)
-                end)
-              end)
-            end,
-            webRoot = "${workspaceFolder}",
-            sourceMaps = true,
-          },
-        }
-      end
-
-      dapui.setup()
-
-      dap.listeners.after.event_initialized["dapui_config"] = function()
-        dapui.open({})
-      end
-      dap.listeners.before.event_terminated["dapui_config"] = function()
-        dapui.close({})
-      end
-      dap.listeners.before.event_exited["dapui_config"] = function()
-        dapui.close({})
-      end
-    end,
-    -- stylua: ignore
-    keys = {
       { "<leader>du", function() require("dapui").toggle({ }) end, desc = "Dap UI" },
       { "<leader>de", function() require("dapui").eval() end, desc = "Eval", mode = {"n", "x"} },
     },
-  },
 }

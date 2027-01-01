@@ -108,9 +108,8 @@ return {
             request = "attach",
             name = "Attach to process",
             processId = require("dap.utils").pick_process,
-            restart = true,
-            sourceMaps = true,
             cwd = "${workspaceFolder}",
+            sourceMaps = true,
           },
           {
             type = "pwa-chrome",

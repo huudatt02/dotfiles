@@ -64,18 +64,20 @@ return {
       local dap = require("dap")
       local dapui = require("dapui")
 
-      dap.adapters["pwa-node"] = {
-        type = "server",
-        host = "localhost",
-        port = "${port}",
-        executable = {
-          command = "node",
-          args = {
-            vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js",
-            "${port}",
+      for _, adapter in ipairs({ "pwa-node", "pwa-chrome", "pwa-msedge" }) do
+        dap.adapters[adapter] = {
+          type = "server",
+          host = "localhost",
+          port = "${port}",
+          executable = {
+            command = "node",
+            args = {
+              vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js",
+              "${port}",
+            },
           },
-        },
-      }
+        }
+      end
 
       for _, filetype in ipairs({ "javascript", "typescript" }) do
         dap.configurations[filetype] = {

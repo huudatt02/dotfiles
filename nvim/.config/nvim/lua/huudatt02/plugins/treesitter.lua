@@ -45,7 +45,6 @@ return {
       })
     end,
   },
-
   {
     "nvim-treesitter/nvim-treesitter-textobjects",
     branch = "main",
@@ -118,7 +117,6 @@ return {
       map_repeat_move("T", ts_repeat_move.builtin_T_expr, { expr = true })
     end,
   },
-
   {
     "windwp/nvim-ts-autotag",
     event = { "BufReadPost", "BufNewFile" },

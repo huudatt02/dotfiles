@@ -12,7 +12,6 @@ return {
       },
     },
   },
-
   {
     "mason-org/mason-lspconfig.nvim",
     opts = {
@@ -43,7 +42,6 @@ return {
       },
     },
   },
-
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
     opts = {

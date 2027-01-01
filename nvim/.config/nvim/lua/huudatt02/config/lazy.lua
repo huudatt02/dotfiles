@@ -14,6 +14,8 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
   spec = {
     { import = "huudatt02.plugins" },
+    { import = "huudatt02.plugins.lsp" },
+    { import = "huudatt02.plugins.langs" },
   },
   ui = {
     border = "rounded",

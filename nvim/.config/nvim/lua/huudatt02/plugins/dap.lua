@@ -64,20 +64,6 @@ return {
       local dap = require("dap")
       local dapui = require("dapui")
 
-      local function enter_launch_url()
-        local co = coroutine.running()
-
-        return coroutine.create(function()
-          vim.ui.input({ prompt = "Enter URL: ", default = "http://localhost:" }, function(url)
-            if url == nil or url == "" then
-              return
-            end
-
-            coroutine.resume(co, url)
-          end)
-        end)
-      end
-
       for _, adapter in ipairs({ "pwa-node", "pwa-chrome" }) do
         dap.adapters[adapter] = {
           type = "server",
@@ -115,7 +101,22 @@ return {
             type = "pwa-chrome",
             request = "launch",
             name = "Launch Chrome",
-            url = enter_launch_url,
+            url = function()
+              local co = coroutine.running()
+
+              return coroutine.create(function()
+                vim.ui.input({
+                  prompt = "Enter URL: ",
+                  default = "http://localhost:",
+                }, function(url)
+                  if url == nil or url == "" then
+                    return
+                  end
+
+                  coroutine.resume(co, url)
+                end)
+              end)
+            end,
             webRoot = "${workspaceFolder}",
             sourceMaps = true,
           },
